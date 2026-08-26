@@ -1,0 +1,146 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import confetti from 'canvas-confetti'
+import { CHECKLIST_ITEMS } from './checklist'
+import './App.css'
+
+const STORAGE_KEY = 'host-checklist:checked'
+
+function loadChecked(): Record<string, boolean> {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    return raw ? JSON.parse(raw) : {}
+  } catch {
+    return {}
+  }
+}
+
+const CONFETTI_COLORS = ['#ffb3c6', '#b8e0d2', '#ffe5a0', '#c9c1ff', '#a8d8ff']
+
+function App() {
+  const [checked, setChecked] = useState<Record<string, boolean>>(loadChecked)
+  const prefersReducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checked))
+  }, [checked])
+
+  const total = CHECKLIST_ITEMS.length
+  const doneCount = useMemo(
+    () => CHECKLIST_ITEMS.reduce((n, item) => n + (checked[item.id] ? 1 : 0), 0),
+    [checked],
+  )
+  const progress = total === 0 ? 0 : doneCount / total
+
+  const fireConfetti = useCallback(
+    (originY: number) => {
+      if (prefersReducedMotion) return
+      confetti({
+        particleCount: 40,
+        spread: 55,
+        startVelocity: 28,
+        gravity: 1,
+        scalar: 0.8,
+        ticks: 120,
+        origin: { x: 0.9, y: originY },
+        colors: CONFETTI_COLORS,
+        disableForReducedMotion: true,
+      })
+    },
+    [prefersReducedMotion],
+  )
+
+  const toggleItem = useCallback(
+    (id: string, e: React.MouseEvent<HTMLButtonElement>) => {
+      const originY = e.currentTarget.getBoundingClientRect().top / window.innerHeight
+      setChecked((prev) => {
+        const nextValue = !prev[id]
+        if (nextValue) {
+          fireConfetti(originY)
+        }
+        return { ...prev, [id]: nextValue }
+      })
+    },
+    [fireConfetti],
+  )
+
+  const resetAll = useCallback(() => {
+    setChecked({})
+  }, [])
+
+  return (
+    <div className="page">
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div className="topbar-heading">
+            <h1>Host Checklist</h1>
+            <span className="progress-label">
+              {doneCount} / {total} done
+            </span>
+          </div>
+          <div className="progress-track" role="progressbar" aria-valuenow={doneCount} aria-valuemin={0} aria-valuemax={total}>
+            <motion.div
+              className="progress-fill"
+              animate={{ width: `${progress * 100}%` }}
+              transition={{ type: 'spring', stiffness: 260, damping: 30 }}
+            />
+          </div>
+        </div>
+      </header>
+
+      <main className="list-wrap">
+        <ul className="checklist">
+          {CHECKLIST_ITEMS.map((item) => {
+            const isChecked = !!checked[item.id]
+            return (
+              <li key={item.id} className={item.indent ? 'row indent' : 'row'}>
+                <button
+                  type="button"
+                  className={isChecked ? 'item checked' : 'item'}
+                  onClick={(e) => toggleItem(item.id, e)}
+                  aria-pressed={isChecked}
+                >
+                  <span className="checkbox">
+                    <AnimatePresence initial={false} mode="wait">
+                      {isChecked ? (
+                        <motion.svg
+                          key="check"
+                          viewBox="0 0 24 24"
+                          initial={{ scale: 0, rotate: -20, opacity: 0 }}
+                          animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                          exit={{ scale: 0, opacity: 0 }}
+                          transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                        >
+                          <path
+                            d="M5 13l4 4L19 7"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </motion.svg>
+                      ) : null}
+                    </AnimatePresence>
+                  </span>
+                  <span className="item-text">
+                    <span className="item-label">{item.label}</span>
+                    {item.note ? <span className="item-note">{item.note}</span> : null}
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </main>
+
+      <footer className="footer">
+        <button type="button" className="reset-btn" onClick={resetAll}>
+          Reset checklist
+        </button>
+      </footer>
+    </div>
+  )
+}
+
+export default App
