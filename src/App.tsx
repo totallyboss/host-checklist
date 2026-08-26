@@ -153,16 +153,24 @@ function App() {
             className="celebration"
             role="status"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
+            animate={{ opacity: 1, transition: { duration: 0.15 } }}
+            exit={{ opacity: 0, transition: { duration: 0.9, ease: 'easeOut' } }}
           >
             <motion.div
               className="celebration-card"
               initial={{ opacity: 0, scale: 0.7, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.85, y: 8 }}
-              transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+                y: 0,
+                transition: { type: 'spring', stiffness: 500, damping: 20 },
+              }}
+              exit={{
+                opacity: 0,
+                scale: 0.92,
+                y: -8,
+                transition: { duration: 0.9, ease: 'easeOut' },
+              }}
             >
               <span className="celebration-emoji">🎉</span>
               <h2 className="celebration-heading">All done</h2>
