@@ -11,13 +11,8 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
   { id: '3', label: 'Open JW Library' },
   { id: '4', label: 'Start Zoom Meeting' },
   { id: '5', label: 'Unmute and enable video' },
-  { id: '11', label: 'Main computer – participant settings' },
-  {
-    id: '11a',
-    label: 'Disable participants from muting themselves',
-    indent: true,
-  },
-  { id: '11b', label: 'Turn off play chime on entry', indent: true },
+  { id: '11a', label: 'Disable participants from muting themselves' },
+  { id: '11b', label: 'Turn off play chime on entry' },
   { id: '12', label: 'Launch poll' },
   {
     id: '13',
