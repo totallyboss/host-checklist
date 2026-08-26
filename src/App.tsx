@@ -76,30 +76,20 @@ function App() {
     if (prefersReducedMotion) return
     const end = Date.now() + CELEBRATION_RAIN_MS
     const frame = () => {
-      confetti({
-        particleCount: 5,
-        startVelocity: 25,
-        spread: 80,
-        angle: 90,
-        gravity: 0.7,
-        scalar: 1.1,
-        ticks: 260,
-        origin: { x: Math.random(), y: -0.05 },
-        colors: CONFETTI_COLORS,
-        disableForReducedMotion: true,
-      })
-      confetti({
-        particleCount: 5,
-        startVelocity: 25,
-        spread: 80,
-        angle: 90,
-        gravity: 0.7,
-        scalar: 1.1,
-        ticks: 260,
-        origin: { x: Math.random(), y: -0.05 },
-        colors: CONFETTI_COLORS,
-        disableForReducedMotion: true,
-      })
+      for (let i = 0; i < 3; i++) {
+        confetti({
+          particleCount: 6,
+          startVelocity: 55,
+          spread: 90,
+          angle: 90,
+          gravity: 1.6,
+          scalar: 1.2,
+          ticks: 420,
+          origin: { x: Math.random(), y: -0.05 },
+          colors: CONFETTI_COLORS,
+          disableForReducedMotion: true,
+        })
+      }
       if (Date.now() < end) requestAnimationFrame(frame)
     }
     frame()
@@ -162,22 +152,22 @@ function App() {
           <motion.div
             className="celebration"
             role="status"
-            initial={{ opacity: 0, y: -24, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.95 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
           >
-            <motion.span
-              className="celebration-text"
-              animate={
-                prefersReducedMotion
-                  ? undefined
-                  : { scale: [1, 1.05, 1], rotate: [0, -1, 1, 0] }
-              }
-              transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 0.6 }}
+            <motion.div
+              className="celebration-card"
+              initial={{ opacity: 0, scale: 0.7, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.85, y: 8 }}
+              transition={{ type: 'spring', stiffness: 500, damping: 20 }}
             >
-              🎉 {CELEBRATION_MESSAGE}
-            </motion.span>
+              <span className="celebration-emoji">🎉</span>
+              <h2 className="celebration-heading">All done</h2>
+              <p className="celebration-text">{CELEBRATION_MESSAGE}</p>
+            </motion.div>
           </motion.div>
         ) : null}
       </AnimatePresence>

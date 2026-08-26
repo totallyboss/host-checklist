@@ -185,21 +185,59 @@
 }
 
 .celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
   display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 0.9rem 1.25rem;
-  background: linear-gradient(120deg, var(--pink), var(--lavender), var(--sky));
-  box-shadow: 0 12px 32px rgba(150, 120, 190, 0.28);
+  padding: 1.5rem;
+  pointer-events: none;
+}
+
+.celebration-card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  padding: 2.25rem 2rem;
+  border-radius: 28px;
+  background: linear-gradient(135deg, var(--pink), var(--lavender), var(--sky));
+  box-shadow: 0 28px 64px rgba(120, 90, 200, 0.4);
+  animation: celebration-pulse 1.6s ease-in-out infinite;
+}
+
+.celebration-emoji {
+  display: block;
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.celebration-heading {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #2f2440;
+  letter-spacing: -0.01em;
 }
 
 .celebration-text {
-  max-width: 640px;
-  text-align: center;
+  margin: 0;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 700;
   color: #3a2f52;
   letter-spacing: -0.01em;
-  display: inline-block;
+}
+
+@keyframes celebration-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
 }
 
 .footer {
@@ -239,5 +277,9 @@
   .progress-fill,
   .reset-btn {
     transition: none;
+  }
+
+  .celebration-card {
+    animation: none;
   }
 }
