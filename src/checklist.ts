@@ -12,7 +12,7 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
   { id: '4', label: 'Start Zoom Meeting' },
   { id: '5', label: 'Unmute and enable video' },
   { id: '6', label: 'Power on co-host computer' },
-  { id: '7', label: 'Turn on amplifier and equalizer' },
+  { id: '7', label: 'Turn on Mixer, Amp, Equalizer' },
   { id: '8', label: 'Join Zoom Meeting as co-host' },
   { id: '9', label: 'Maximise screen for foyer display' },
   { id: '10', label: 'Turn on speaker TV with remote control' },
@@ -41,6 +41,6 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
   },
   { id: '16', label: 'Test microphones — stage, roving' },
   { id: '17', label: 'Join Zoom on the baby tablet, switch view to participants' },
+  { id: '19', label: 'Disconnect audio for baby tablet' },
   { id: '18', label: 'Check camera presets' },
-  { id: '19', label: 'Add disconnect audio for baby tablet' },
 ]
