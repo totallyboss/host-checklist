@@ -101,13 +101,16 @@ function App() {
       wasAllCompleteRef.current = true
       setShowCelebration(true)
       fireConfettiRain()
-      const hideTimer = setTimeout(() => setShowCelebration(false), CELEBRATION_BANNER_MS)
-      return () => clearTimeout(hideTimer)
-    }
-    if (!isAllComplete) {
+    } else if (!isAllComplete) {
       wasAllCompleteRef.current = false
     }
   }, [doneCount, total, fireConfettiRain])
+
+  useEffect(() => {
+    if (!showCelebration) return
+    const hideTimer = setTimeout(() => setShowCelebration(false), CELEBRATION_BANNER_MS)
+    return () => clearTimeout(hideTimer)
+  }, [showCelebration])
 
   const toggleItem = useCallback(
     (id: string, e: React.MouseEvent<HTMLButtonElement>) => {
@@ -125,6 +128,7 @@ function App() {
 
   const resetAll = useCallback(() => {
     setChecked({})
+    setShowCelebration(false)
   }, [])
 
   return (
