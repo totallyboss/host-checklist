@@ -111,6 +111,7 @@ function App() {
             const isChecked = !!checked[item.id]
             return (
               <li key={item.id} className={item.indent ? 'row indent' : 'row'}>
+                {item.heading ? <h2 className="section-heading">{item.heading}</h2> : null}
                 <button
                   type="button"
                   className={isChecked ? 'item checked' : 'item'}
