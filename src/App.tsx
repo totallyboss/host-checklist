@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import confetti from 'canvas-confetti'
 import { CHECKLIST_ITEMS } from './checklist'
@@ -16,9 +16,14 @@ function loadChecked(): Record<string, boolean> {
 }
 
 const CONFETTI_COLORS = ['#ffb3c6', '#b8e0d2', '#ffe5a0', '#c9c1ff', '#a8d8ff']
+const CELEBRATION_MESSAGE = 'The meeting is ready to go, outstanding job!'
+const CELEBRATION_RAIN_MS = 2200
+const CELEBRATION_BANNER_MS = 4500
 
 function App() {
   const [checked, setChecked] = useState<Record<string, boolean>>(loadChecked)
+  const [showCelebration, setShowCelebration] = useState(false)
+  const wasAllCompleteRef = useRef(false)
   const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
@@ -67,6 +72,53 @@ function App() {
     [prefersReducedMotion],
   )
 
+  const fireConfettiRain = useCallback(() => {
+    if (prefersReducedMotion) return
+    const end = Date.now() + CELEBRATION_RAIN_MS
+    const frame = () => {
+      confetti({
+        particleCount: 5,
+        startVelocity: 25,
+        spread: 80,
+        angle: 90,
+        gravity: 0.7,
+        scalar: 1.1,
+        ticks: 260,
+        origin: { x: Math.random(), y: -0.05 },
+        colors: CONFETTI_COLORS,
+        disableForReducedMotion: true,
+      })
+      confetti({
+        particleCount: 5,
+        startVelocity: 25,
+        spread: 80,
+        angle: 90,
+        gravity: 0.7,
+        scalar: 1.1,
+        ticks: 260,
+        origin: { x: Math.random(), y: -0.05 },
+        colors: CONFETTI_COLORS,
+        disableForReducedMotion: true,
+      })
+      if (Date.now() < end) requestAnimationFrame(frame)
+    }
+    frame()
+  }, [prefersReducedMotion])
+
+  useEffect(() => {
+    const isAllComplete = total > 0 && doneCount === total
+    if (isAllComplete && !wasAllCompleteRef.current) {
+      wasAllCompleteRef.current = true
+      setShowCelebration(true)
+      fireConfettiRain()
+      const hideTimer = setTimeout(() => setShowCelebration(false), CELEBRATION_BANNER_MS)
+      return () => clearTimeout(hideTimer)
+    }
+    if (!isAllComplete) {
+      wasAllCompleteRef.current = false
+    }
+  }, [doneCount, total, fireConfettiRain])
+
   const toggleItem = useCallback(
     (id: string, e: React.MouseEvent<HTMLButtonElement>) => {
       const originY = e.currentTarget.getBoundingClientRect().top / window.innerHeight
@@ -104,6 +156,31 @@ function App() {
           </div>
         </div>
       </header>
+
+      <AnimatePresence>
+        {showCelebration ? (
+          <motion.div
+            className="celebration"
+            role="status"
+            initial={{ opacity: 0, y: -24, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.95 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+          >
+            <motion.span
+              className="celebration-text"
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { scale: [1, 1.05, 1], rotate: [0, -1, 1, 0] }
+              }
+              transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 0.6 }}
+            >
+              🎉 {CELEBRATION_MESSAGE}
+            </motion.span>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       <main className="list-wrap">
         <ul className="checklist">
