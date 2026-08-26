@@ -80,6 +80,19 @@
   margin-left: 1.75rem;
 }
 
+.section-heading {
+  margin: 0.5rem 0.35rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent-strong);
+}
+
+.row:first-child .section-heading {
+  margin-top: 0;
+}
+
 .item {
   width: 100%;
   display: flex;

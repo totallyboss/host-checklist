@@ -3,19 +3,14 @@ export interface ChecklistItem {
   label: string
   note?: string
   indent?: boolean
+  heading?: string
 }
 
 export const CHECKLIST_ITEMS: ChecklistItem[] = [
-  { id: '1', label: 'Power on main host computer' },
-  { id: '2', label: 'Turn on Main TV Screens' },
+  { id: '1', label: 'Power on main host computer', heading: 'Main Host' },
   { id: '3', label: 'Open JW Library' },
   { id: '4', label: 'Start Zoom Meeting' },
   { id: '5', label: 'Unmute and enable video' },
-  { id: '6', label: 'Power on co-host computer' },
-  { id: '7', label: 'Turn on Mixer, Amp, Equalizer' },
-  { id: '8', label: 'Join Zoom Meeting as co-host' },
-  { id: '9', label: 'Maximise screen for foyer display' },
-  { id: '10', label: 'Turn on speaker TV with remote control' },
   { id: '11', label: 'Main computer – participant settings' },
   {
     id: '11a',
@@ -34,6 +29,12 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
     label: 'Spotlight speaker',
     note: 'Once multiple participants have joined',
   },
+  { id: '2', label: 'Turn on Main TV Screens' },
+  { id: '6', label: 'Power on co-host computer' },
+  { id: '7', label: 'Turn on Mixer, Amp, Equalizer' },
+  { id: '8', label: 'Join Zoom Meeting as co-host' },
+  { id: '9', label: 'Maximise screen for foyer display' },
+  { id: '10', label: 'Turn on speaker TV with remote control' },
   {
     id: '15',
     label: 'Roving microphones into holder',
