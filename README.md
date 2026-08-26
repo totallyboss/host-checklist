@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# Host Checklist
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A checklist web app for meeting host/co-host setup duties. Tap an item to
+mark it done; tap again to undo. Progress is saved in the browser
+(`localStorage`), so it's still there if you close the tab or reload.
 
-Currently, two official plugins are available:
+## Develop
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Build
+
+```bash
+npm run build
+```
+
+Outputs a static site to `dist/` — no server required, it's plain
+HTML/CSS/JS.
+
+## Deploy to GitHub Pages
+
+This repo includes a GitHub Actions workflow
+(`.github/workflows/deploy.yml`) that builds and deploys `dist/` to GitHub
+Pages on every push to `main`. To turn it on:
+
+1. In the repo, go to **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Push to `main` (or run the workflow manually from the **Actions** tab).
+
+The site will be published at `https://<owner>.github.io/host-checklist/`.
+The Vite `base` path in `vite.config.ts` is already set to
+`/host-checklist/` to match that URL — update it if the repo is ever
+renamed.
