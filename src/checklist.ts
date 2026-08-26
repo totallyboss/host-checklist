@@ -1,0 +1,46 @@
+export interface ChecklistItem {
+  id: string
+  label: string
+  note?: string
+  indent?: boolean
+}
+
+export const CHECKLIST_ITEMS: ChecklistItem[] = [
+  { id: '1', label: 'Power on main host computer' },
+  { id: '2', label: 'Turn on Main TV Screens' },
+  { id: '3', label: 'Open JW Library' },
+  { id: '4', label: 'Start Zoom Meeting' },
+  { id: '5', label: 'Unmute and enable video' },
+  { id: '6', label: 'Power on co-host computer' },
+  { id: '7', label: 'Turn on amplifier and equalizer' },
+  { id: '8', label: 'Join Zoom Meeting as co-host' },
+  { id: '9', label: 'Maximise screen for foyer display' },
+  { id: '10', label: 'Turn on speaker TV with remote control' },
+  { id: '11', label: 'Main computer – participant settings' },
+  {
+    id: '11a',
+    label: 'Disable participants from muting themselves',
+    indent: true,
+  },
+  { id: '11b', label: 'Turn off play chime on entry', indent: true },
+  { id: '12', label: 'Launch poll' },
+  {
+    id: '13',
+    label: 'Play music',
+    note: 'Remember to share screen and click "share sound"',
+  },
+  {
+    id: '14',
+    label: 'Spotlight speaker',
+    note: 'Once multiple participants have joined',
+  },
+  {
+    id: '15',
+    label: 'Roving microphones into holder',
+    note: 'Check power settings — green is good, if yellow change the batteries',
+  },
+  { id: '16', label: 'Test microphones — stage, roving' },
+  { id: '17', label: 'Join Zoom on the baby tablet, switch view to participants' },
+  { id: '18', label: 'Check camera presets' },
+  { id: '19', label: 'Add disconnect audio for baby tablet' },
+]

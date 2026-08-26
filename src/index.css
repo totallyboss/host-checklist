@@ -1,0 +1,32 @@
+:root {
+  --bg: #faf7fb;
+  --surface: #ffffff;
+  --text: #4a3f52;
+  --text-muted: #8d7f97;
+  --border: #ece3f0;
+  --pink: #ffb3c6;
+  --mint: #b8e0d2;
+  --lavender: #c9c1ff;
+  --sky: #a8d8ff;
+  --accent: #b088f9;
+  --accent-strong: #8a5cf5;
+  --shadow: 0 8px 24px rgba(150, 120, 190, 0.12);
+
+  color-scheme: light;
+  font: 16px/1.5 'Segoe UI', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
