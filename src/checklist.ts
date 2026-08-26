@@ -24,6 +24,7 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
     label: 'Spotlight speaker',
     note: 'Once multiple participants have joined',
   },
+  { id: '20', label: 'Download and test media' },
   { id: '6', label: 'Power on co-host computer', heading: 'Co-host' },
   { id: '8', label: 'Join Zoom Meeting as co-host' },
   { id: '9', label: 'Maximise screen for foyer display' },
