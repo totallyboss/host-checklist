@@ -25,6 +25,23 @@ function App() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(checked))
   }, [checked])
 
+  const displayNumbers = useMemo(() => {
+    const numbers: Record<string, string> = {}
+    let mainCount = 0
+    let subCount = 0
+    for (const item of CHECKLIST_ITEMS) {
+      if (item.indent) {
+        subCount += 1
+        numbers[item.id] = `${mainCount}${String.fromCharCode(96 + subCount)}`
+      } else {
+        mainCount += 1
+        subCount = 0
+        numbers[item.id] = `${mainCount}`
+      }
+    }
+    return numbers
+  }, [])
+
   const total = CHECKLIST_ITEMS.length
   const doneCount = useMemo(
     () => CHECKLIST_ITEMS.reduce((n, item) => n + (checked[item.id] ? 1 : 0), 0),
@@ -100,6 +117,7 @@ function App() {
                   onClick={(e) => toggleItem(item.id, e)}
                   aria-pressed={isChecked}
                 >
+                  <span className="item-number">{displayNumbers[item.id]}</span>
                   <span className="checkbox">
                     <AnimatePresence initial={false} mode="wait">
                       {isChecked ? (

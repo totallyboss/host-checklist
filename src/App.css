@@ -111,6 +111,16 @@
   border-color: rgba(138, 92, 245, 0.25);
 }
 
+.item-number {
+  flex: none;
+  width: 1.6rem;
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
 .checkbox {
   flex: none;
   width: 28px;
