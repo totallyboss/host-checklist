@@ -25,6 +25,15 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
   { id: '17', label: 'Join Zoom on the baby tablet, switch view to participants' },
   { id: '19', label: 'Disconnect audio for baby tablet' },
   { id: '18', label: 'Check camera presets' },
+  { id: '2', label: 'Turn on Main TV Screens', heading: 'Power on and testing' },
+  { id: '7', label: 'Turn on Mixer, Amp, Equalizer' },
+  { id: '10', label: 'Turn on speaker TV with remote control' },
+  {
+    id: '15',
+    label: 'Roving microphones into holder',
+    note: 'Check power settings — green is good, if yellow change the batteries',
+  },
+  { id: '16', label: 'Test microphones — stage, roving' },
   {
     id: '13',
     label: 'Test and play media',
@@ -53,13 +62,4 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
   },
   { id: '20', label: 'Download and test media' },
   { id: '21', label: 'Confirm with speaker their media is correct, and when they would like it displayed' },
-  { id: '2', label: 'Turn on Main TV Screens', heading: 'Power on and testing' },
-  { id: '7', label: 'Turn on Mixer, Amp, Equalizer' },
-  { id: '10', label: 'Turn on speaker TV with remote control' },
-  {
-    id: '15',
-    label: 'Roving microphones into holder',
-    note: 'Check power settings — green is good, if yellow change the batteries',
-  },
-  { id: '16', label: 'Test microphones — stage, roving' },
 ]
