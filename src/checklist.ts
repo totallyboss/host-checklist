@@ -45,6 +45,7 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
     note: 'Once multiple participants have joined',
   },
   { id: '20', label: 'Download and test media' },
+  { id: '21', label: 'Confirm with speaker their media is correct, and when they would like it displayed' },
   { id: '6', label: 'Power on co-host computer', heading: 'Co-host' },
   { id: '8', label: 'Join Zoom Meeting as co-host' },
   { id: '9', label: 'Maximise screen for foyer display' },
@@ -60,5 +61,4 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
     note: 'Check power settings — green is good, if yellow change the batteries',
   },
   { id: '16', label: 'Test microphones — stage, roving' },
-  { id: '21', label: 'Confirm with speaker their media is correct, and when they would like it displayed' },
 ]
