@@ -20,6 +20,16 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
     note: 'Remember to share screen and click "share sound"',
   },
   {
+    id: '13a',
+    label: 'Click More and turn on "Optimise for video sharing"',
+    indent: true,
+  },
+  {
+    id: '13b',
+    label: 'Set Sharing Sound Mode to Stereo (High-fidelity)',
+    indent: true,
+  },
+  {
     id: '14',
     label: 'Spotlight speaker',
     note: 'Once multiple participants have joined',
