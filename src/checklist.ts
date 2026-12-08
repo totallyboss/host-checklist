@@ -60,4 +60,5 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
     note: 'Check power settings — green is good, if yellow change the batteries',
   },
   { id: '16', label: 'Test microphones — stage, roving' },
+  { id: '21', label: 'Confirm with speaker their media is correct, and when they would like it displayed' },
 ]
