@@ -28,6 +28,7 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
     id: '13b',
     label: 'Set Sharing Sound Mode to Stereo (High-fidelity)',
     indent: true,
+    note: 'These settings are then saved for the rest of the meeting',
   },
   {
     id: '14',

@@ -37,7 +37,7 @@ function App() {
     for (const item of CHECKLIST_ITEMS) {
       if (item.indent) {
         subCount += 1
-        numbers[item.id] = `${mainCount}${String.fromCharCode(96 + subCount)}`
+        numbers[item.id] = `${mainCount}.${subCount}`
       } else {
         mainCount += 1
         subCount = 0
