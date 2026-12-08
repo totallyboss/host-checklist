@@ -20,7 +20,7 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
   },
   {
     id: '13c',
-    label: 'Share screen and sound, confirm sound is being shared to co-host laptop',
+    label: 'Share screen and sound',
     indent: true,
   },
   {
@@ -33,6 +33,11 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
     label: 'Set Sharing Sound Mode to Stereo (High-fidelity)',
     indent: true,
     note: 'These settings are then saved for the rest of the meeting',
+  },
+  {
+    id: '13d',
+    label: 'Confirm sound is being shared to co-host laptop',
+    indent: true,
   },
   {
     id: '14',
