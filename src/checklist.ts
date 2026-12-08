@@ -16,7 +16,7 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
   { id: '12', label: 'Launch poll' },
   {
     id: '13',
-    label: 'Play music',
+    label: 'Test media',
     note: 'Remember to share screen and click "share sound"',
   },
   {
