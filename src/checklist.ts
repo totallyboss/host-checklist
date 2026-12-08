@@ -15,16 +15,10 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
   { id: '11b', label: 'Turn off play chime on entry' },
   { id: '12', label: 'Launch poll' },
   {
-    id: '13',
-    label: 'Play music',
-    note: 'Remember to share screen and click "share sound"',
-  },
-  {
     id: '14',
     label: 'Spotlight speaker',
     note: 'Once multiple participants have joined',
   },
-  { id: '20', label: 'Download and test media' },
   { id: '6', label: 'Power on co-host computer', heading: 'Co-host' },
   { id: '8', label: 'Join Zoom Meeting as co-host' },
   { id: '9', label: 'Maximise screen for foyer display' },
@@ -40,4 +34,32 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
     note: 'Check power settings — green is good, if yellow change the batteries',
   },
   { id: '16', label: 'Test microphones — stage, roving' },
+  {
+    id: '13',
+    label: 'Test and play media',
+    heading: 'Media',
+  },
+  {
+    id: '13c',
+    label: 'Share screen and sound',
+    indent: true,
+  },
+  {
+    id: '13a',
+    label: 'Click More and turn on "Optimise for video sharing"',
+    indent: true,
+  },
+  {
+    id: '13b',
+    label: 'Set Sharing Sound Mode to Stereo (High-fidelity)',
+    indent: true,
+    note: 'These settings are then saved for the rest of the meeting',
+  },
+  {
+    id: '13d',
+    label: 'Confirm sound is being shared to co-host laptop',
+    indent: true,
+  },
+  { id: '20', label: 'Download and test media' },
+  { id: '21', label: 'Confirm with speaker their media is correct, and when they would like it displayed' },
 ]
